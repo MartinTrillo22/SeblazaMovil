@@ -1,9 +1,9 @@
 package com.example.seblaza
 
-import android.content.Intent
 import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +12,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.google.firebase.auth.FirebaseAuth
 
 class LoginFragment : Fragment() {
 
@@ -19,12 +20,9 @@ class LoginFragment : Fragment() {
     private lateinit var contrasena: EditText
     private lateinit var btnToggleContrasena: ImageView
     private lateinit var ingresar: Button
+    private lateinit var registrar: Button
+    private lateinit var auth: FirebaseAuth
     private var isPasswordVisible: Boolean = false
-
-    companion object {
-        private const val USUARIO_CORRECTO = "admin"
-        private const val CONTRASENA_CORRECTA = "seblaza123"
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,6 +34,7 @@ class LoginFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        auth = FirebaseAuth.getInstance()
         initViews(view)
         setupListeners()
     }
@@ -45,13 +44,19 @@ class LoginFragment : Fragment() {
         contrasena = view.findViewById(R.id.editTextContrasena)
         btnToggleContrasena = view.findViewById(R.id.btnToggleContrasena)
         ingresar = view.findViewById(R.id.btnIngresar)
+        registrar = view.findViewById(R.id.btnIrARegistrar)
     }
 
     private fun setupListeners() {
         ingresar.setOnClickListener {
-            if (validarCampos()) {
-                navegarASalario()
-            }
+            iniciarSesionFirebase()
+        }
+
+        registrar.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, RegistroFragment())
+                .addToBackStack(null)
+                .commit()
         }
 
         btnToggleContrasena.setOnClickListener {
@@ -59,51 +64,62 @@ class LoginFragment : Fragment() {
         }
     }
 
-    private fun togglePasswordVisibility() {
-        if (isPasswordVisible) {
-            // Ocultar contraseña
-            contrasena.transformationMethod = PasswordTransformationMethod.getInstance()
-            btnToggleContrasena.setImageResource(R.drawable.ic_eye_off)
-            isPasswordVisible = false
-        } else {
-            // Mostrar contraseña
-            contrasena.transformationMethod = HideReturnsTransformationMethod.getInstance()
-            btnToggleContrasena.setImageResource(R.drawable.ic_eye)
-            isPasswordVisible = true
-        }
-        // Mover el cursor al final del texto
-        contrasena.setSelection(contrasena.text.length)
-    }
-
-    private fun validarCampos(): Boolean {
-        val userText = usuario.text.toString().trim()
+    private fun iniciarSesionFirebase() {
+        val emailText = usuario.text.toString().trim()
         val passText = contrasena.text.toString().trim()
 
-        if (userText.isEmpty()) {
-            usuario.error = "Por favor, ingrese su usuario"
+        if (emailText.isEmpty()) {
+            usuario.error = "Por favor, ingrese su correo electrónico"
             usuario.requestFocus()
-            return false
+            return
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(emailText).matches()) {
+            usuario.error = "Por favor, ingrese un correo válido"
+            usuario.requestFocus()
+            return
         }
 
         if (passText.isEmpty()) {
             contrasena.error = "Por favor, ingrese su contraseña"
             contrasena.requestFocus()
-            return false
+            return
         }
 
-        if (userText != USUARIO_CORRECTO || passText != CONTRASENA_CORRECTA) {
-            Toast.makeText(requireContext(), "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
-            return false
-        }
+        ingresar.isEnabled = false
 
-        return true
+        auth.signInWithEmailAndPassword(emailText, passText)
+            .addOnCompleteListener { task ->
+                ingresar.isEnabled = true
+                if (task.isSuccessful) {
+                    navegarAInicio()
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        "Error al iniciar sesión: ${task.exception?.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 
-    private fun navegarASalario() {
+    private fun togglePasswordVisibility() {
+        if (isPasswordVisible) {
+            contrasena.transformationMethod = PasswordTransformationMethod.getInstance()
+            btnToggleContrasena.setImageResource(R.drawable.ic_eye_off)
+            isPasswordVisible = false
+        } else {
+            contrasena.transformationMethod = HideReturnsTransformationMethod.getInstance()
+            btnToggleContrasena.setImageResource(R.drawable.ic_eye)
+            isPasswordVisible = true
+        }
+        contrasena.setSelection(contrasena.text.length)
+    }
+
+    private fun navegarAInicio() {
         Toast.makeText(requireContext(), "¡Inicio de sesión exitoso!", Toast.LENGTH_SHORT).show()
         limpiarTextos()
-        val intent = Intent(requireContext(), SalarioActivity::class.java)
-        startActivity(intent)
+        (activity as? MainActivity)?.ingresarAlAplicativo()
     }
 
     private fun limpiarTextos() {

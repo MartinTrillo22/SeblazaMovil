@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
+    android:gravity="center"
     tools:context=".LoginFragment">
 
     <androidx.cardview.widget.CardView
@@ -63,7 +64,7 @@
                     android:layout_width="200dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Usuario" />
+                    android:text="Correo" />
 
                 <EditText
                     android:id="@+id/editTextUsuario"
@@ -73,7 +74,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/bg_input"
                     android:ems="10"
-                    android:inputType="text"
+                    android:inputType="textEmailAddress"
                     android:padding="6dp" />
             </LinearLayout>
 
@@ -119,15 +120,32 @@
                 </RelativeLayout>
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btnIngresar"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:layout_weight="1"
-                android:backgroundTint="#0066FF"
-                android:text="Ingresar"
-               />
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnIngresar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:backgroundTint="#0066FF"
+                    android:text="Ingresar" />
+
+                <Button
+                    android:id="@+id/btnIrARegistrar"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="Registrar"
+                    android:textColor="#0066FF"
+                    app:strokeColor="#0066FF" />
+            </LinearLayout>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

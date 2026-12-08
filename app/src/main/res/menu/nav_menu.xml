@@ -16,14 +16,19 @@
             android:id="@+id/nav_contactos"
             android:icon="@drawable/ic_nav_contact"
             android:title="Contactos" />
+
+        <item
+            android:id="@+id/nav_salario"
+            android:icon="@drawable/ic_tuerca"
+            android:title="Salario" />
     </group>
 
     <item android:title="Cuenta">
         <menu>
             <item
                 android:id="@+id/nav_login"
-                android:icon="@drawable/ic_nav_login"
-                android:title="Iniciar Sesión" />
+                android:icon="@drawable/ic_close"
+                android:title="Cerrar Sesión" />
         </menu>
     </item>
 

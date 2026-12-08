@@ -1,17 +1,25 @@
 package com.example.seblaza
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.FragmentManager
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.navigation.NavigationView
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var drawerLayout: DrawerLayout
+    private lateinit var toolbar: MaterialToolbar
+    var isLoggedIn: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,7 +27,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         drawerLayout = findViewById(R.id.drawer_layout)
         val navView = findViewById<NavigationView>(R.id.nav_view)
-        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+        toolbar = findViewById(R.id.toolbar)
 
         setSupportActionBar(toolbar)
 
@@ -33,12 +41,54 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // Escuchar los clics en el menú
         navView.setNavigationItemSelectedListener(this)
 
-        // Cargar el InicioFragment por defecto al abrir la app
+        // Cargar el LoginFragment por defecto al abrir la app sin menú
         if (savedInstanceState == null) {
+            setDrawerEnabled(false)
             supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, InicioFragment()).commit()
-            navView.setCheckedItem(R.id.nav_inicio)
+                .replace(R.id.fragment_container, LoginFragment())
+                .commit()
         }
+
+        // Manejo del botón atrás para evitar regresar al Login una vez autenticado
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START)
+                } else if (supportFragmentManager.backStackEntryCount > 0) {
+                    supportFragmentManager.popBackStack()
+                } else {
+                    // Si está en Inicio o en Login sin nada en la pila, cierra la aplicación
+                    finish()
+                }
+            }
+        })
+    }
+
+    // Activar u ocultar la barra superior y el menú lateral según el estado de sesión
+    fun setDrawerEnabled(enabled: Boolean) {
+        if (enabled) {
+            drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+            toolbar.visibility = View.VISIBLE
+        } else {
+            drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+            toolbar.visibility = View.GONE
+        }
+    }
+
+    // Método llamado cuando el usuario inicia sesión exitosamente
+    fun ingresarAlAplicativo() {
+        isLoggedIn = true
+        setDrawerEnabled(true)
+
+        // Limpia toda la pila de navegación para que al presionar "Atrás" no vuelva al Login
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, InicioFragment())
+            .commit()
+
+        val navView = findViewById<NavigationView>(R.id.nav_view)
+        navView.setCheckedItem(R.id.nav_inicio)
     }
 
     // Lógica para cambiar de Fragment según la opción seleccionada
@@ -50,8 +100,20 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 .replace(R.id.fragment_container, NosotrosFragment()).commit()
             R.id.nav_contactos -> supportFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, ContactosFragment()).commit()
-            R.id.nav_login -> supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, LoginFragment()).commit()
+            R.id.nav_salario -> {
+                val intent = Intent(this, SalarioActivity::class.java)
+                startActivity(intent)
+            }
+            R.id.nav_login -> {
+                // Cerrar sesión en Firebase Auth y restaurar estado inicial de la app
+                FirebaseAuth.getInstance().signOut()
+                isLoggedIn = false
+                setDrawerEnabled(false)
+                supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, LoginFragment()).commit()
+                Toast.makeText(this, "Sesión cerrada exitosamente", Toast.LENGTH_SHORT).show()
+            }
         }
         // Cerrar el menú después de hacer clic
         drawerLayout.closeDrawer(GravityCompat.START)
