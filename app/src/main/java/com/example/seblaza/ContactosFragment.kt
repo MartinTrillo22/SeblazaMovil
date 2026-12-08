@@ -1,19 +1,50 @@
 package com.example.seblaza
 
+import android.content.Context
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
-import com.google.firebase.Firebase
+import androidx.core.content.edit
+import androidx.fragment.app.Fragment
 import com.google.firebase.firestore.FirebaseFirestore
+import org.osmdroid.config.Configuration
+import org.osmdroid.tileprovider.tilesource.XYTileSource
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
+
 
 class ContactosFragment : Fragment() {
 
+    private var map: MapView? = null
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val ctx = requireContext().applicationContext
+        val prefs = ctx.getSharedPreferences("osmdroid", Context.MODE_PRIVATE)
+
+        // User-Agent completo para evitar bloqueos 403 por politicas de servidores
+        val userAgent = "Mozilla/5.0 (Android; Mobile; rv:120.0) Gecko/120.0 Firefox/120.0 SeblazaApp/1.0"
+        prefs.edit { putString("osmdroid.userAgent", userAgent) }
+
+        Configuration.getInstance().load(ctx, prefs)
+        Configuration.getInstance().userAgentValue = userAgent
+
+        // Borrar cache en disco de azulejos anteriores que guardaron la imagen de error 403
+        try {
+            val tileCache = Configuration.getInstance().osmdroidTileCache
+            if (tileCache.exists()) {
+                tileCache.deleteRecursively()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -26,6 +57,52 @@ class ContactosFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Fuente de azulejos (basemap) abierta y 100% gratuita de OpenStreetMap France, sin requerir API Key
+        val osmTileSource = XYTileSource(
+            "OpenStreetMapFR",
+            0, 19, 256, ".png",
+            arrayOf(
+                "https://a.tile.openstreetmap.fr/osmfr/",
+                "https://b.tile.openstreetmap.fr/osmfr/",
+                "https://c.tile.openstreetmap.fr/osmfr/"
+            )
+        )
+
+        map = view.findViewById(R.id.map)
+        map?.setTileSource(osmTileSource)
+        map?.setMultiTouchControls(true)
+        map?.tileProvider?.clearTileCache()
+
+        // Permitir arrastrar y desplazar el mapa libremente aunque esté dentro de un ScrollView
+        map?.setOnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
+                    v.parent.requestDisallowInterceptTouchEvent(true)
+                }
+                MotionEvent.ACTION_UP -> {
+                    v.performClick()
+                    v.parent.requestDisallowInterceptTouchEvent(false)
+                }
+                MotionEvent.ACTION_CANCEL -> {
+                    v.parent.requestDisallowInterceptTouchEvent(false)
+                }
+            }
+            false
+        }
+
+        val punto = GeoPoint(-12.0435, -77.1065)
+        map?.controller?.setZoom(16.0)
+        map?.controller?.setCenter(punto)
+
+        val marcador = Marker(map)
+        marcador.position = punto
+        marcador.title = "SEBLAZA"
+        marcador.snippet = "Av. Argentina - Callao)"
+        map?.overlays?.add(marcador)
+
+
+        //datos de los editText
 
         val nomCompleto=view.findViewById<EditText>(R.id.txtNombre)
         val correo=view.findViewById<EditText>(R.id.txtCorreo)
@@ -103,6 +180,16 @@ class ContactosFragment : Fragment() {
             nomCompleto.requestFocus()
         }
 
+    }
+
+    override fun onResume() {
+        super.onResume()
+        map?.onResume()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        map?.onPause()
     }
 
 }
