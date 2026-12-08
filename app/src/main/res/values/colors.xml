@@ -12,4 +12,13 @@
     <color name="Blanco">#FFFFFF</color>
     <color name="AzulProfundo">#0B132B</color>
 
+    <!-- Colores del login, tomados del logo -->
+    <color name="login_marino">#08183A</color>
+    <color name="login_azul">#13509E</color>
+    <color name="login_etiqueta">#2B3856</color>
+    <color name="login_texto">#556078</color>
+    <color name="login_campo">#F5F7F9</color>
+    <color name="login_borde">#C9D1DC</color>
+    <color name="login_linea">#E3E7ED</color>
+
 </resources>

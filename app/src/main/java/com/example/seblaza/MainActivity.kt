@@ -41,12 +41,19 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // Escuchar los clics en el menú
         navView.setNavigationItemSelectedListener(this)
 
-        // Cargar el LoginFragment por defecto al abrir la app sin menú
+        // Firebase Auth guarda la sesión en el dispositivo hasta que se llama a signOut()
+        isLoggedIn = FirebaseAuth.getInstance().currentUser != null
+        setDrawerEnabled(isLoggedIn)
+
+        // Con sesión activa se entra directo a Inicio; sin sesión, al Login sin menú
         if (savedInstanceState == null) {
-            setDrawerEnabled(false)
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, LoginFragment())
-                .commit()
+            if (isLoggedIn) {
+                ingresarAlAplicativo()
+            } else {
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, LoginFragment())
+                    .commit()
+            }
         }
 
         // Manejo del botón atrás para evitar regresar al Login una vez autenticado

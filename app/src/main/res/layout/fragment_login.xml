@@ -1,153 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
+    android:background="@color/white"
+    android:fillViewport="true"
+    android:theme="@style/ThemeOverlay.Seblaza.Login"
     tools:context=".LoginFragment">
 
-    <androidx.cardview.widget.CardView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="2dp"
-        app:strokeColor="#2C7CCA"
-        app:strokeWidth="2dp">
+        android:orientation="vertical"
+        android:paddingStart="32dp"
+        android:paddingTop="56dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="24dp">
 
+        <ImageView
+            android:layout_width="264dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:contentDescription="SEBLAZA, soluciones y servicios"
+            android:src="@drawable/logo_seblaza_login" />
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="56dp"
+            android:text="Iniciar sesión"
+            android:textColor="@color/login_marino"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
-        <LinearLayout
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Usa el correo con el que te registraste."
+            android:textColor="@color/login_texto"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:labelFor="@+id/editTextUsuario"
+            android:text="Correo"
+            android:textColor="@color/login_etiqueta"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/editTextUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:autofillHints="emailAddress"
+            android:background="@drawable/bg_input_login"
+            android:hint="nombre@correo.com"
+            android:inputType="textEmailAddress"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="@color/login_marino"
+            android:textColorHint="@color/login_texto"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:labelFor="@+id/editTextContrasena"
+            android:text="Contraseña"
+            android:textColor="@color/login_etiqueta"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="20dp"
-            android:orientation="vertical">
+            android:layout_marginTop="6dp">
 
-            <LinearLayout
+            <EditText
+                android:id="@+id/editTextContrasena"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="#E8F1FA"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="5dp">
+                android:layout_height="52dp"
+                android:autofillHints="password"
+                android:background="@drawable/bg_input_login"
+                android:hint="Tu contraseña"
+                android:inputType="textPassword"
+                android:paddingStart="14dp"
+                android:paddingEnd="52dp"
+                android:textColor="@color/login_marino"
+                android:textColorHint="@color/login_texto"
+                android:textSize="16sp" />
 
-                <ImageView
-                    android:id="@+id/imageView5"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+            <ImageView
+                android:id="@+id/btnToggleContrasena"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="2dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Ver contraseña"
+                android:padding="12dp"
+                android:src="@drawable/ic_eye_off" />
+        </RelativeLayout>
 
-                    app:tint="#2B579A" />
+        <Button
+            android:id="@+id/btnIngresar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="28dp"
+            android:backgroundTint="@color/login_marino"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Ingresar"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:cornerRadius="6dp" />
 
-                <TextView
-                    android:id="@+id/textView3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:text="Inicio de Sesion"
-                    android:textColor="#333333"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    style="@style/TextoTitulo"/>
-            </LinearLayout>
+        <Button
+            android:id="@+id/btnIrARegistrar"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/login_registrate"
+            android:textAllCaps="false"
+            android:textColor="@color/login_texto"
+            android:textSize="14sp"
+            app:cornerRadius="6dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="20dp"
-                android:orientation="horizontal">
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="32dp" />
 
-                <TextView
-                    android:id="@+id/lblusuario"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Correo" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/login_linea" />
 
-                <EditText
-                    android:id="@+id/editTextUsuario"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_input"
-                    android:ems="10"
-                    android:inputType="textEmailAddress"
-                    android:padding="6dp" />
-            </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="SEBLAZA EIRL\nVentilación y Alarmas de Construcción"
+            android:textColor="@color/login_texto"
+            android:textSize="12sp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/txtContrasena"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Contraseña" />
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1">
-
-                    <EditText
-                        android:id="@+id/editTextContrasena"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_input"
-                        android:ems="10"
-                        android:inputType="textPassword"
-                        android:padding="6dp"
-                        android:paddingEnd="32dp" />
-
-                    <ImageView
-                        android:id="@+id/btnToggleContrasena"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="6dp"
-                        android:contentDescription="Ver contraseña"
-                        android:src="@drawable/ic_eye_off" />
-                </RelativeLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnIngresar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:backgroundTint="#0066FF"
-                    android:text="Ingresar" />
-
-                <Button
-                    android:id="@+id/btnIrARegistrar"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:text="Registrar"
-                    android:textColor="#0066FF"
-                    app:strokeColor="#0066FF" />
-            </LinearLayout>
-        </LinearLayout>
-
-    </androidx.cardview.widget.CardView>
-
-</LinearLayout>
+    </LinearLayout>
+</ScrollView>

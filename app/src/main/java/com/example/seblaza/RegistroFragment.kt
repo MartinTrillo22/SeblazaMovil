@@ -140,6 +140,8 @@ class RegistroFragment : Fragment() {
                                 "¡Usuario registrado exitosamente!",
                                 Toast.LENGTH_SHORT
                             ).show()
+                            // Firebase inicia sesión al crear la cuenta: se cierra para que ingrese desde el Login
+                            auth.signOut()
                             parentFragmentManager.popBackStack()
                         }
                 } else {
