@@ -29,4 +29,12 @@
     <color name="inicio_hoja">#F5F7F9</color>
     <color name="inicio_borde">#DCE2EA</color>
 
+    <!-- Barra superior -->
+    <color name="barra_petroleo">#0B6E87</color>
+    <color name="barra_nombre">#FFE2A8</color>
+
+    <color name="nosotros_fondo">#F6EEE3</color>
+    <color name="nosotros_tarjeta">#CFE2EF</color>
+    <color name="nosotros_titulo">#13304F</color>
+    <color name="nosotros_texto">#43506A</color>
 </resources>
