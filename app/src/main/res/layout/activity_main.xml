@@ -18,7 +18,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/login_marino"
+            android:background="@color/barra_petroleo"
             app:title="SEBLAZA"
             app:titleTextColor="@color/white"
             app:navigationIconTint="@color/white" />
@@ -41,7 +41,7 @@
         app:menu="@menu/nav_menu"
         android:background="@color/white"
         android:theme="@style/ThemeOverlay.Seblaza.Login"
-        app:insetForeground="@color/login_marino"
+        app:insetForeground="@color/barra_petroleo"
         app:bottomInsetScrimEnabled="false"
         app:itemIconTint="@color/nav_icon_color"
         app:itemTextColor="@color/nav_item_color"
