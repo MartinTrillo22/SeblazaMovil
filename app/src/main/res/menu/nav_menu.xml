@@ -4,26 +4,31 @@
     <group android:checkableBehavior="single">
         <item
             android:id="@+id/nav_inicio"
-            android:icon="@drawable/ic_nav_home"
+            android:icon="@drawable/ic_menu_inicio"
             android:title="Inicio" />
 
         <item
             android:id="@+id/nav_nosotros"
-            android:icon="@drawable/ic_nav_info"
+            android:icon="@drawable/ic_menu_nosotros"
             android:title="Nosotros" />
 
         <item
             android:id="@+id/nav_contactos"
-            android:icon="@drawable/ic_nav_contact"
+            android:icon="@drawable/ic_menu_contactos"
             android:title="Contactos" />
+
+        <item
+            android:id="@+id/nav_salario"
+            android:icon="@drawable/ic_menu_salario"
+            android:title="Salario" />
     </group>
 
     <item android:title="Cuenta">
         <menu>
             <item
                 android:id="@+id/nav_login"
-                android:icon="@drawable/ic_nav_login"
-                android:title="Iniciar Sesión" />
+                android:icon="@drawable/ic_menu_salir"
+                android:title="Cerrar sesión" />
         </menu>
     </item>
 

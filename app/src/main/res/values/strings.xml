@@ -4,4 +4,7 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="open_nav">Abrir menú</string>
     <string name="close_nav">Cerrar menú</string>
+
+    <string name="login_registrate">¿No tienes cuenta? <font color="#13509E"><b>Regístrate</b></font></string>
+    <string name="registro_ir_login">¿Ya tienes cuenta? <font color="#13509E"><b>Inicia sesión</b></font></string>
 </resources>

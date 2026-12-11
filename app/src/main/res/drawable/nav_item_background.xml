@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true">
-        <shape android:shape="rectangle">
-            <solid android:color="#E0E7FF" />
-            <corners android:radius="12dp" />
-        </shape>
+        <inset android:insetLeft="12dp" android:insetTop="2dp" android:insetRight="12dp" android:insetBottom="2dp">
+            <shape android:shape="rectangle">
+                <solid android:color="#EAF0F8" />
+                <corners android:radius="6dp" />
+            </shape>
+        </inset>
     </item>
     <item android:state_pressed="true">
-        <shape android:shape="rectangle">
-            <solid android:color="#F1F5F9" />
-            <corners android:radius="12dp" />
-        </shape>
+        <inset android:insetLeft="12dp" android:insetTop="2dp" android:insetRight="12dp" android:insetBottom="2dp">
+            <shape android:shape="rectangle">
+                <solid android:color="#F5F7F9" />
+                <corners android:radius="6dp" />
+            </shape>
+        </inset>
     </item>
     <item>
-        <shape android:shape="rectangle">
-            <solid android:color="@android:color/transparent" />
-        </shape>
+        <inset android:insetLeft="12dp" android:insetTop="2dp" android:insetRight="12dp" android:insetBottom="2dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@android:color/transparent" />
+                <corners android:radius="6dp" />
+            </shape>
+        </inset>
     </item>
 </selector>

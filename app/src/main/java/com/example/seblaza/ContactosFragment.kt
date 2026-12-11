@@ -34,16 +34,6 @@ class ContactosFragment : Fragment() {
 
         Configuration.getInstance().load(ctx, prefs)
         Configuration.getInstance().userAgentValue = userAgent
-
-        // Borrar cache en disco de azulejos anteriores que guardaron la imagen de error 403
-        try {
-            val tileCache = Configuration.getInstance().osmdroidTileCache
-            if (tileCache.exists()) {
-                tileCache.deleteRecursively()
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
     }
 
     override fun onCreateView(
@@ -72,7 +62,6 @@ class ContactosFragment : Fragment() {
         map = view.findViewById(R.id.map)
         map?.setTileSource(osmTileSource)
         map?.setMultiTouchControls(true)
-        map?.tileProvider?.clearTileCache()
 
         // Permitir arrastrar y desplazar el mapa libremente aunque esté dentro de un ScrollView
         map?.setOnTouchListener { v, event ->

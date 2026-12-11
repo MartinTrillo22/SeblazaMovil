@@ -39,8 +39,26 @@
         android:fitsSystemWindows="true"
         app:headerLayout="@layout/nav_header"
         app:menu="@menu/nav_menu"
-        app:itemIconTint="@color/nav_item_color"
+        android:background="@color/white"
+        android:theme="@style/ThemeOverlay.Seblaza.Login"
+        app:insetForeground="@color/login_marino"
+        app:bottomInsetScrimEnabled="false"
+        app:itemIconTint="@color/nav_icon_color"
         app:itemTextColor="@color/nav_item_color"
-        app:itemBackground="@drawable/nav_item_background" />
+        app:itemBackground="@drawable/nav_item_background"
+        app:itemHorizontalPadding="24dp"
+        app:itemIconPadding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="24dp"
+            android:layout_marginBottom="48dp"
+            android:text="SEBLAZA EIRL"
+            android:textColor="@color/login_texto"
+            android:textSize="12sp" />
+
+    </com.google.android.material.navigation.NavigationView>
 
 </androidx.drawerlayout.widget.DrawerLayout>
