@@ -1,21 +1,216 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/GrisClaro"
-    android:orientation="vertical"
+    android:background="@color/login_marino"
+    android:fillViewport="true"
+    android:theme="@style/ThemeOverlay.Seblaza.Login"
     tools:context=".InicioFragment">
-        <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Clima actual -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="30dp"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="52dp">
 
-            android:orientation="vertical" >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.09"
+                android:text="CALLAO, PERÚ"
+                android:textColor="@color/acento_turquesa"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Clima actual en nuestra oficina"
+                android:textColor="@color/clima_subtexto"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutClimaDatos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtClimaTemperatura"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.02"
+                            android:textColor="@color/white"
+                            android:textSize="76sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtClimaDescripcion"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/clima_texto_claro"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/imgClimaIcono"
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:contentDescription="Estado del clima"
+                        android:scaleType="fitCenter" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_clima_card"
+                        android:orientation="vertical"
+                        android:paddingStart="14dp"
+                        android:paddingTop="12dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="12dp">
+
+                        <TextView
+                            android:id="@+id/txtClimaSensacion"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sensación"
+                            android:textColor="@color/clima_subtexto"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_clima_card"
+                        android:orientation="vertical"
+                        android:paddingStart="14dp"
+                        android:paddingTop="12dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="12dp">
+
+                        <TextView
+                            android:id="@+id/txtClimaHumedad"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Humedad"
+                            android:textColor="@color/clima_subtexto"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_clima_card"
+                        android:orientation="vertical"
+                        android:paddingStart="14dp"
+                        android:paddingTop="12dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="12dp">
+
+                        <TextView
+                            android:id="@+id/txtClimaViento"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Viento"
+                            android:textColor="@color/clima_subtexto"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtClimaEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Cargando clima…"
+                android:textColor="@color/clima_texto_claro"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnClimaReintentar"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Reintentar"
+                android:textAllCaps="false"
+                android:textColor="@color/acento_turquesa"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Hoja con el contenido -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="-24dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_inicio_hoja"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="32dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp">
 
             <TextView
                 style="@style/TextoTitulo"
@@ -23,18 +218,102 @@
                 android:layout_height="wrap_content"
                 android:text="Soluciones de Ventilación y Alarmas"
                 android:textAlignment="center"
-                android:textColor="@color/GrisCarbón" />
+                android:textColor="@color/login_marino" />
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_inicio_barra" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="232dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_producto">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Extractor centrífugo"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/extractor_centrifugo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_etiqueta"
+                    android:paddingStart="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp"
+                    android:text="Extractor centrífugo"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/txtParrafoInicio"
                 style="@style/TextoParrafo"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingTop="30dp"
-                android:text="Especialistas en equipamiento de seguridad y climatización para proyectos de construcción. Nuestro catálogo principal destaca por la provisión de extractores de aire para baños de alta eficiencia, detectores de humo precisos y sensores de monóxido de carbono. Aseguramos la disponibilidad de cada equipo para mantener tu obra en marcha, brindando un proceso de compra ágil y respaldado por facturación electrónica directa a través del portal de SUNAT para optimizar tus trámites administrativos."
-                android:textColor="@color/GrisCarbón" />
+                android:layout_marginTop="30dp"
+                android:text="Especialistas en equipamiento de seguridad y climatización para obras de construcción. Mantenemos cada equipo disponible y facturamos de forma electrónica con SUNAT."
+                android:textColor="@color/login_etiqueta" />
 
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="8dp">
 
+                <com.google.android.material.chip.Chip
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:text="Extractores de aire"
+                    android:textColor="@color/login_marino"
+                    android:textSize="13sp"
+                    app:chipBackgroundColor="@color/white"
+                    app:chipCornerRadius="20dp"
+                    app:chipStrokeColor="@color/inicio_borde"
+                    app:chipStrokeWidth="1dp" />
+
+                <com.google.android.material.chip.Chip
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:text="Detectores de humo"
+                    android:textColor="@color/login_marino"
+                    android:textSize="13sp"
+                    app:chipBackgroundColor="@color/white"
+                    app:chipCornerRadius="20dp"
+                    app:chipStrokeColor="@color/inicio_borde"
+                    app:chipStrokeWidth="1dp" />
+
+                <com.google.android.material.chip.Chip
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:text="Sensores de CO"
+                    android:textColor="@color/login_marino"
+                    android:textSize="13sp"
+                    app:chipBackgroundColor="@color/white"
+                    app:chipCornerRadius="20dp"
+                    app:chipStrokeColor="@color/inicio_borde"
+                    app:chipStrokeWidth="1dp" />
+            </com.google.android.material.chip.ChipGroup>
         </LinearLayout>
-        </ScrollView>
-</LinearLayout>
+    </LinearLayout>
+</ScrollView>

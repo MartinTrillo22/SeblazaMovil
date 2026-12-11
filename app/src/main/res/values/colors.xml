@@ -21,4 +21,12 @@
     <color name="login_borde">#C9D1DC</color>
     <color name="login_linea">#E3E7ED</color>
 
+    <!-- Colores de la pantalla Inicio -->
+    <color name="acento_turquesa">#10B9D6</color>
+    <color name="clima_panel">#122A5C</color>
+    <color name="clima_subtexto">#A9B6D3</color>
+    <color name="clima_texto_claro">#E6ECF8</color>
+    <color name="inicio_hoja">#F5F7F9</color>
+    <color name="inicio_borde">#DCE2EA</color>
+
 </resources>
