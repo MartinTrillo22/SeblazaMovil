@@ -134,8 +134,8 @@ class ContactosFragment : Fragment() {
                 .addOnSuccessListener {
                     Toast.makeText(
                         contexto,
-                        "Datos guardados correctamente",
-                        Toast.LENGTH_SHORT
+                        "Mensaje enviado correctamente. Gracias por comunicarte con nosotros.",
+                        Toast.LENGTH_LONG
                     ).show()
                     nomCompleto.text.clear()
                     correo.text.clear()
