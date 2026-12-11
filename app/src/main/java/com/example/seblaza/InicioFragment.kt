@@ -5,6 +5,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -35,6 +38,43 @@ class InicioFragment : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_inicio, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        view.findViewById<Button>(R.id.btnClimaReintentar).setOnClickListener { cargarClima(true) }
+        cargarClima(false)
+    }
+
+    private fun cargarClima(forzar: Boolean) {
+        val vista = view ?: return
+        val datos = vista.findViewById<View>(R.id.layoutClimaDatos)
+        val estado = vista.findViewById<TextView>(R.id.txtClimaEstado)
+        val reintentar = vista.findViewById<Button>(R.id.btnClimaReintentar)
+
+        datos.visibility = View.GONE
+        reintentar.visibility = View.GONE
+        estado.visibility = View.VISIBLE
+        estado.text = "Cargando clima…"
+
+        ClimaService.obtener(forzar) { resultado ->
+            // El usuario pudo salir de la pantalla mientras se consultaba
+            val actual = view ?: return@obtener
+            val clima = resultado.getOrNull()
+            if (clima == null) {
+                estado.text = ClimaService.mensajeDeError(resultado.exceptionOrNull() ?: return@obtener)
+                reintentar.visibility = View.VISIBLE
+                return@obtener
+            }
+            actual.findViewById<TextView>(R.id.txtClimaTemperatura).text = "${clima.temperatura}°"
+            actual.findViewById<TextView>(R.id.txtClimaDescripcion).text = clima.descripcion
+            actual.findViewById<TextView>(R.id.txtClimaSensacion).text = "${clima.sensacion}°C"
+            actual.findViewById<TextView>(R.id.txtClimaHumedad).text = "${clima.humedad}%"
+            actual.findViewById<TextView>(R.id.txtClimaViento).text = "${clima.viento} km/h"
+            actual.findViewById<ImageView>(R.id.imgClimaIcono).setImageBitmap(clima.icono)
+            estado.visibility = View.GONE
+            datos.visibility = View.VISIBLE
+        }
     }
 
     companion object {
