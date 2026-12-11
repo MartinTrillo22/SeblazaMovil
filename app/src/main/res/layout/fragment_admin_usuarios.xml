@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/inicio_hoja"
+    android:fillViewport="true"
+    tools:context=".AdminUsuariosFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Usuarios"
+            android:textColor="@color/login_marino"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtCantidadUsuarios"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Cargando usuarios…"
+            android:textColor="@color/login_texto"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/edtBuscarUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_admin_buscador"
+            android:drawableStart="@drawable/ic_admin_buscar"
+            android:drawablePadding="10dp"
+            android:hint="Buscar por nombre o correo"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/login_marino"
+            android:textColorHint="@color/login_texto"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/contListaUsuarios"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="Toca un usuario para cambiar su rol"
+            android:textColor="@color/login_texto"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

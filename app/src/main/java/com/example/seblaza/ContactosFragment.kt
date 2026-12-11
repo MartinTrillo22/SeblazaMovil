@@ -11,6 +11,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.core.content.edit
 import androidx.fragment.app.Fragment
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.XYTileSource
@@ -119,12 +120,15 @@ class ContactosFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            val datos= hashMapOf(
+            val datos= hashMapOf<String, Any>(
                 "nombreCompleto" to nomCompletoTexto,
                 "correo" to correoTexto,
                 "celular" to celularTexto,
                 "asunto" to asuntoTexto,
-                "mensaje" to mensajeTexto
+                "mensaje" to mensajeTexto,
+                // Para la bandeja del administrador: fecha de recepción y estado de lectura
+                "fecha" to FieldValue.serverTimestamp(),
+                "leido" to false
             )
             enviar.isEnabled=false
 

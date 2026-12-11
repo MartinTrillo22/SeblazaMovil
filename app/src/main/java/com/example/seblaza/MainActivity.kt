@@ -8,6 +8,7 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.view.MenuItem
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -15,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.navigation.NavigationView
@@ -25,22 +27,30 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var toolbar: MaterialToolbar
+    private lateinit var navView: NavigationView
+    private lateinit var toggle: ActionBarDrawerToggle
     var isLoggedIn: Boolean = false
+
+    // true solo si en Firestore usuarios/{uid}.rol == "admin"; controla la sección Administración
+    var esAdmin: Boolean = false
+        private set
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         drawerLayout = findViewById(R.id.drawer_layout)
-        val navView = findViewById<NavigationView>(R.id.nav_view)
+        navView = findViewById(R.id.nav_view)
         toolbar = findViewById(R.id.toolbar)
 
         setSupportActionBar(toolbar)
 
         // Configurar el ícono del menú (hamburguesa) en la barra superior
-        val toggle = ActionBarDrawerToggle(
+        toggle = ActionBarDrawerToggle(
             this, drawerLayout, toolbar, R.string.open_nav, R.string.close_nav
         )
+        toggle.drawerArrowDrawable.color = ContextCompat.getColor(this, R.color.white)
+        toggle.setHomeAsUpIndicator(ContextCompat.getDrawable(this, R.drawable.ic_flecha_atras))
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
 
@@ -100,7 +110,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             .replace(R.id.fragment_container, InicioFragment())
             .commit()
 
-        val navView = findViewById<NavigationView>(R.id.nav_view)
         navView.setCheckedItem(R.id.nav_inicio)
 
         mostrarUsuarioEnBarra()
@@ -111,11 +120,67 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         val usuarioActual = FirebaseAuth.getInstance().currentUser
         val respaldo = usuarioActual?.email?.substringBefore("@")
         establecerTituloBarra(null)
+        // Hasta confirmar el rol en Firestore, la sección Administración permanece oculta
+        aplicarRol(false)
 
         val uid = usuarioActual?.uid ?: return
         FirebaseFirestore.getInstance().collection("usuarios").document(uid).get()
-            .addOnSuccessListener { doc -> establecerTituloBarra(doc.getString("usuario") ?: respaldo) }
+            .addOnSuccessListener { doc ->
+                establecerTituloBarra(doc.getString("usuario") ?: respaldo)
+                // Evita aplicar el rol si la sesión cambió mientras se consultaba
+                if (FirebaseAuth.getInstance().currentUser?.uid == uid) {
+                    aplicarRol(doc.getString("rol") == "admin")
+                }
+            }
             .addOnFailureListener { establecerTituloBarra(respaldo) }
+    }
+
+    // Muestra u oculta el grupo "Administración" del menú lateral
+    private fun aplicarRol(admin: Boolean) {
+        esAdmin = admin
+        navView.menu.findItem(R.id.seccion_admin)?.isVisible = admin
+        if (admin) actualizarContadorMensajes()
+    }
+
+    // Cantidad de mensajes sin leer junto a la opción "Mensajes"
+    fun actualizarContadorMensajes() {
+        if (!esAdmin) return
+        AdminDatos.cargarMensajes { resultado ->
+            val sinLeer = resultado.getOrNull()?.count { !it.leido } ?: return@cargarMensajes
+            val badge = navView.menu.findItem(R.id.nav_admin_mensajes)?.actionView as? TextView
+                ?: return@cargarMensajes
+            badge.text = sinLeer.toString()
+            badge.visibility = if (sinLeer > 0) View.VISIBLE else View.GONE
+        }
+    }
+
+    // Reemplaza el contenido y limpia la pila para que "Atrás" no vuelva a pantallas viejas
+    private fun mostrarFragment(fragment: Fragment) {
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .commit()
+    }
+
+    private fun fragmentAdmin(itemId: Int): Fragment = when (itemId) {
+        R.id.nav_admin_mensajes -> AdminMensajesFragment()
+        R.id.nav_admin_usuarios -> AdminUsuariosFragment()
+        else -> AdminResumenFragment()
+    }
+
+    // Lo usan los botones "Ver todos" del Resumen
+    fun abrirSeccionAdmin(itemId: Int) {
+        if (!esAdmin) return
+        navView.setCheckedItem(itemId)
+        mostrarFragment(fragmentAdmin(itemId))
+    }
+
+    // Cambia el botón de la barra: hamburguesa normal o flecha de regreso (pantalla de detalle)
+    fun mostrarFlechaAtras(mostrar: Boolean) {
+        toggle.isDrawerIndicatorEnabled = !mostrar
+        if (mostrar) {
+            toggle.setToolbarNavigationClickListener { onBackPressedDispatcher.onBackPressed() }
+        }
     }
 
     private fun establecerTituloBarra(nombre: String?) {
@@ -137,12 +202,18 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     // Lógica para cambiar de Fragment según la opción seleccionada
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.nav_inicio -> supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, InicioFragment()).commit()
-            R.id.nav_nosotros -> supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, NosotrosFragment()).commit()
-            R.id.nav_contactos -> supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, ContactosFragment()).commit()
+            R.id.nav_inicio -> mostrarFragment(InicioFragment())
+            R.id.nav_nosotros -> mostrarFragment(NosotrosFragment())
+            R.id.nav_contactos -> mostrarFragment(ContactosFragment())
+            R.id.nav_admin_resumen, R.id.nav_admin_mensajes, R.id.nav_admin_usuarios -> {
+                if (esAdmin) {
+                    mostrarFragment(fragmentAdmin(item.itemId))
+                } else {
+                    Toast.makeText(this, "Acceso solo para administradores", Toast.LENGTH_SHORT).show()
+                    drawerLayout.closeDrawer(GravityCompat.START)
+                    return false
+                }
+            }
             R.id.nav_salario -> {
                 val intent = Intent(this, SalarioActivity::class.java)
                 startActivity(intent)
@@ -151,6 +222,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 // Cerrar sesión en Firebase Auth y restaurar estado inicial de la app
                 FirebaseAuth.getInstance().signOut()
                 isLoggedIn = false
+                aplicarRol(false)
                 setDrawerEnabled(false)
                 supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
                 supportFragmentManager.beginTransaction()

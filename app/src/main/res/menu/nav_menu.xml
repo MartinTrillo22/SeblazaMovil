@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <group android:checkableBehavior="single">
         <item
@@ -22,6 +23,32 @@
             android:icon="@drawable/ic_menu_salario"
             android:title="Salario" />
     </group>
+
+    <!-- Solo visible para usuarios con rol "admin" (se activa desde MainActivity) -->
+    <item
+        android:id="@+id/seccion_admin"
+        android:title="Administración"
+        android:visible="false">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_admin_resumen"
+                    android:icon="@drawable/ic_menu_resumen"
+                    android:title="Resumen" />
+
+                <item
+                    android:id="@+id/nav_admin_mensajes"
+                    android:icon="@drawable/ic_menu_mensajes"
+                    android:title="Mensajes"
+                    app:actionLayout="@layout/nav_badge_mensajes" />
+
+                <item
+                    android:id="@+id/nav_admin_usuarios"
+                    android:icon="@drawable/ic_menu_usuarios"
+                    android:title="Usuarios" />
+            </group>
+        </menu>
+    </item>
 
     <item android:title="Cuenta">
         <menu>

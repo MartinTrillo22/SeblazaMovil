@@ -37,4 +37,12 @@
     <color name="nosotros_tarjeta">#CFE2EF</color>
     <color name="nosotros_titulo">#13304F</color>
     <color name="nosotros_texto">#43506A</color>
+    <color name="admin_pastel_petroleo">#E3F1F5</color>
+    <color name="admin_pastel_azul">#EAF0F8</color>
+    <color name="admin_pastel_ambar">#FFF3DC</color>
+    <color name="admin_pastel_coral">#FCE9E2</color>
+    <color name="admin_coral">#F2A488</color>
+    <color name="admin_coral_texto">#C2573A</color>
+    <color name="admin_ambar_texto">#A9741A</color>
+    <color name="admin_icono_fondo">#B3FFFFFF</color>
 </resources>
